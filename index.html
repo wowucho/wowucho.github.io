@@ -466,7 +466,7 @@ blk(s[0],`<p>${c.about}</p>`)+blk(s[1],`<p>${c.goal}</p><br>${li(c.pains)}`)+
 (tx?blk(x[0],li(c.st))+blk(x[1],`<div class="flow">${c.fl.map((t,i)=>(i?"<i>→</i>":"")+`<span>${t}</span>`).join("")}</div>`):"")+
 blk(s[2],li(c.succ))+blk(s[3],li(c.con))+
 blk(s[4],`<div class="g">${c.ins.map(i=>`<div class="ins"><span>✎</span><h3>${i[0]}</h3><p>${i[1]}</p></div>`).join("")}</div>`)+
-`<div class="blk" style="border-bottom:0;padding-bottom:0"><h2>${s[5]}</h2></div>`+
+`<div class="blk" style="border-bottom:0"><h2>${s[5]}</h2><div>${c.dintro?`<p>${c.dintro}</p>`:""}</div></div>`+
 c.dec.map((d,j)=>`<div class="dec"><h2>${d[0]}</h2><p><b>${u.ctx}.</b> ${d[1]}</p><div class="hyp"><b>${u.hyp}.</b> ${d[2]}</div><p><b>${u.did}.</b> ${d[3]}</p>${shots(k,j,u)}</div>`).join("")+
 (tx?`<div class="dec"><h2>${x[2]}</h2><p class="mut">${x[3]}</p>${protoHTML()}</div>`:"")+blk(s[6],li(c.out)));}
 function route(){const h0=location.hash.slice(1),h=h0==="contact"&&CUR&&C[CUR]?CUR:h0,isC=!!C[h],prev=CUR;CUR=isC?h:"";$("#home").hidden=isC;$("#case").hidden=!isC;
@@ -487,6 +487,8 @@ const zz=e.target.closest("#case .ms:not(.fl),#case .dk:not(.live),.pol");if(zz)
 const l=e.target.closest("[data-l]");if(l){lang=l.dataset.l;render();return}
 const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;return}
 const c=e.target.closest("[data-c]");if(c){try{navigator.clipboard.writeText(c.dataset.c)}catch(_){}const t=$("#toast");t.textContent=U[lang].copied+": "+c.dataset.c;t.classList.add("s");setTimeout(()=>t.classList.remove("s"),1800)}});
+C.taxi.ru.dintro="Три решения — по одному на каждую job story инженера. Экраны можно увеличить, а в конце раздела — интерактивный прототип.";
+C.taxi.en.dintro="Three decisions, one per engineer job story. Click a screen to zoom in; an interactive prototype is at the end of the section.";
 function story(c,u,k){const T=u.st,S=c.story,li=a=>`<ul class="d">${a.map(t=>`<li>${t}</li>`).join("")}</ul>`,blk=(n,h,b)=>`<div class="blk"><h2><small>${String(n).padStart(2,"0")}</small>${h}</h2><div>${b}</div></div>`;
 return blk(1,T.n[0],`<p>${S.ctx}</p><p class="sub">${T.goal}</p>${li(c.pains)}<p class="sub">${T.aud}</p><p>${S.aud}</p>`)+
 blk(2,T.n[1],`<p>${S.prob}</p><p class="sub">Job Stories</p><ul class="js">${S.js.map(j=>`<li>${j[0]}<em>${j[1]}</em></li>`).join("")}</ul><p class="sub">${T.hy}</p><div class="g hy">${c.ins.map(i=>`<div class="ins"><span>?</span><h3>${i[0]}</h3><p>${i[1]}</p></div>`).join("")}</div><p class="note">${S.hyn}</p>`)+
